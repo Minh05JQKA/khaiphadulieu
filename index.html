@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dự án Khai phá dữ liệu — Lương Quang Hoàng Minh (23K4080038)</title>
+  <meta name="description" content="Trang tổng hợp đồ án và mô phỏng tương tác học phần Khai phá dữ liệu: Tiền xử lý dữ liệu (KT1), Học có giám sát (KT2), Học không giám sát K-Means &amp; DBSCAN (KT3).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="bar">
+  <div class="wrap">
+    <a class="home" href="#dau">Khai phá dữ liệu · Dự án E-Commerce</a>
+    <nav aria-label="Điều hướng chính">
+      <a href="#tong-quan">Tổng quan</a>
+      <a href="#kt1-tien-xu-ly">KT1: Tiền xử lý</a>
+      <a href="#kt2-co-giam-sat">KT2: Có giám sát</a>
+      <a href="#kt3-khong-giam-sat">KT3: Không giám sát</a>
+      <a href="#phong-thi-nghiem">Mô phỏng</a>
+      <a href="#luyen-tap">Ôn tập</a>
+      <a href="#tai-lieu">Tài liệu</a>
+    </nav>
+    <button type="button" id="bigBtn" aria-pressed="false">Chữ to</button>
+  </div>
+</div>
+
+<header class="hero" id="dau">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Học phần HTTT4333 · Trường Đại học Kinh tế, Đại học Huế</div>
+      <h1>Phân tích &amp; Khai phá Dữ liệu Thương mại Điện tử (2020–2026)</h1>
+      <p>Hệ thống trình bày toàn bộ 3 đồ án thực hành từ làm sạch dữ liệu (<code>orders.csv</code> — 25.000 đơn hàng), xây dựng mô hình dự đoán Học có giám sát, đến phân khúc khách hàng Học không giám sát (<code>customers.csv</code> — 8.000 khách hàng) kèm phòng thí nghiệm mô phỏng thuật toán tương tác trực tiếp.</p>
+      <p class="who">
+        <strong>Sinh viên thực hiện:</strong> Lương Quang Hoàng Minh — MSV: <span class="num">23K4080038</span><br>
+        <strong>Giảng viên hướng dẫn:</strong> TS. Hoàng Hữu Trung · Khoa Hệ thống Thông tin Kinh tế
+      </p>
+      <div class="row">
+        <a class="btn main" href="#phong-thi-nghiem">Thử mô phỏng K-Means &amp; DBSCAN</a>
+        <a class="btn" href="#tai-lieu">Tải Báo cáo PDF &amp; Colab</a>
+        <a class="btn" href="https://kivegun.github.io/khai-pha-du-lieu/" target="_blank" rel="noopener">Trang học mẫu của Thầy</a>
+      </div>
+    </div>
+
+    <div class="hero-plot-box">
+      <canvas id="heroCanvas" width="480" height="330" aria-label="Minh họa phân cụm K-Means 3 phân khúc khách hàng TMĐT và tâm cụm"></canvas>
+      <div class="hero-cap">
+        <div class="key" style="margin:0">
+          <span><i class="dot-sw" style="background:#2563c9"></i>Phổ thông (71,4%)</span>
+          <span><i class="dot-sw" style="background:#d9701a"></i>VIP (20,2%)</span>
+          <span><i class="dot-sw" style="background:#a8321f"></i>Rời bỏ (8,4%)</span>
+        </div>
+        <button type="button" class="btn sm" id="heroReplayBtn">Chạy lại hội tụ</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- SECTION 1: TỔNG QUAN -->
+  <section class="part" id="tong-quan">
+    <header>
+      <span class="sec">01 · Tổng quan đồ án &amp; Nguồn dữ liệu</span>
+      <h2>Quy trình Khai phá Dữ liệu xuyên suốt 3 Bài Kiểm tra</h2>
+    </header>
+
+    <div class="kpi-grid">
+      <div class="kpi-box">
+        <div class="k-lbl">Giao dịch đơn hàng (KT1 &amp; KT2)</div>
+        <div class="k-val num">25.000</div>
+        <div class="k-sub">28 cột gốc → 49 đặc trưng sạch</div>
+      </div>
+      <div class="kpi-box">
+        <div class="k-lbl">Hồ sơ khách hàng (KT3)</div>
+        <div class="k-val num">8.000</div>
+        <div class="k-sub">20 cột gốc → 19 đặc trưng phân cụm</div>
+      </div>
+      <div class="kpi-box">
+        <div class="k-lbl">Thuật toán triển khai</div>
+        <div class="k-val num">6+</div>
+        <div class="k-sub">LR, LogReg, KNN, SVM, K-Means, DBSCAN</div>
+      </div>
+      <div class="kpi-box">
+        <div class="k-lbl">Tổng biểu đồ &amp; Báo cáo PDF</div>
+        <div class="k-val num">22 / 3</div>
+        <div class="k-sub">Chạy hoàn chỉnh trên Google Colab</div>
+      </div>
+    </div>
+
+    <div class="two">
+      <div>
+        <p>Bộ dự liệu gốc được khai thác từ Kaggle (<a href="https://www.kaggle.com/datasets/meruvakodandasuraj/e-commerce-customer-behavior-and-sales-20202026" target="_blank" rel="noopener"><code>meruvakodandasuraj/e-commerce-customer-behavior-and-sales-20202026</code></a>), tuân thủ đúng chu trình khai phá tri thức của môn học:</p>
+        <ul>
+          <li><strong>Giai đoạn 1 (KT1 — Tiền xử lý dữ liệu):</strong> Kiểm tra thiếu/trùng lặp bảng <code>orders.csv</code>, tạo cờ thiếu dữ liệu <code>has_rating</code>, chủ động bảo toàn ngoại lệ thực tế, chuẩn hóa <code>StandardScaler</code> và giảm chiều PCA.</li>
+          <li><strong>Giai đoạn 2 (KT2 — Học có giám sát):</strong> Dự báo liên tục và phân loại đa lớp bằng <em>Linear Regression, LazyPredict, Logistic Regression, KNN (5-Fold CV) và SVM (RBF)</em> qua Pipeline <code>ColumnTransformer</code> chống rò rỉ dữ liệu.</li>
+          <li><strong>Giai đoạn 3 (KT3 — Học không giám sát):</strong> Chuyển sang bảng khách hàng <code>customers.csv</code> để phân khúc hành vi với <em>K-Means (k=3)</em> và cô lập khách hàng "cá voi" / rời bỏ cực đoan với <em>DBSCAN (ε=3,0, ms=5)</em>.</li>
+        </ul>
+      </div>
+
+      <div class="lab" style="margin:0">
+        <header><h3>Thông tin học phần</h3><span class="pts">HTTT4333</span></header>
+        <div class="in" style="padding-block:.6rem">
+          <table>
+            <tr><th>Sinh viên</th><td>Lương Quang Hoàng Minh</td></tr>
+            <tr><th>Mã SV</th><td class="num">23K4080038</td></tr>
+            <tr><th>Giảng viên</th><td>TS. Hoàng Hữu Trung</td></tr>
+            <tr><th>Trường</th><td>ĐH Kinh tế – ĐH Huế</td></tr>
+            <tr><th>Công cụ</th><td>Python 3, Scikit-learn, Colab</td></tr>
+            <tr><th>Prompt gốc</th><td><a href="WEB_PROMPT.md" target="_blank" rel="noopener">Xem <code>WEB_PROMPT.md</code></a></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: KT1 -->
+  <section class="part" id="kt1-tien-xu-ly">
+    <header>
+      <span class="sec">02 · Bài kiểm tra số 1</span>
+      <h2>Tiền xử lý dữ liệu trên bảng Giao dịch (<code>orders.csv</code>)</h2>
+    </header>
+
+    <div class="lab">
+      <header>
+        <h3>Quy trình làm sạch, giữ nguyên ngoại lệ &amp; PCA</h3>
+        <span class="pts">25.000 mẫu × 28 → 49 cột</span>
+      </header>
+      <div class="in">
+        <div class="two">
+          <div>
+            <p>Dữ liệu đơn hàng 2020–2026 ban đầu chứa các giá trị thiếu ở cột đánh giá <code>customer_rating</code> và nhiều cột số có độ lệch phải rất lớn.</p>
+            <ul>
+              <li><strong>Xử lý Missing Values:</strong> Tạo biến cờ nhị phân <code>has_rating</code> (<code>1</code> nếu có đánh giá, <code>0</code> nếu thiếu) trước khi điền trung vị để giữ tín hiệu đơn hàng chưa giao/bị hoàn.</li>
+              <li><strong>Quyết định không xóa Outlier:</strong> Bảo toàn <code>1.315</code> ngoại lệ IQR ở <code>unit_price_usd</code> (<code>5,26%</code>) và <code>1.928</code> ngoại lệ ở <code>subtotal_usd</code> (<code>7,71%</code>) vì đây là giao dịch giá trị cao hợp lệ thực tế.</li>
+              <li><strong>Chuẩn hóa &amp; Giảm chiều PCA:</strong> Áp dụng <code>StandardScaler</code> cho <code>11</code> biến số liên tục + One-Hot Encoding cho biến phân loại thu được ma trận sạch <code>(25.000, 49)</code>; <code>9</code> thành phần PCA giữ được <strong><code>90,21%</code></strong> tổng phương sai.</li>
+            </ul>
+            <div class="stats">
+              <span>Giá trị thiếu sau xử lý: <b class="num">0</b></span>
+              <span>Đơn giá TB: <b class="num">$68,12</b></span>
+              <span>Thành phần PCA (>=90%): <b class="num">9 (90,21%)</b></span>
+            </div>
+          </div>
+
+          <div>
+            <div class="scroll">
+              <table>
+                <thead><tr><th>Thuộc tính số chính</th><th>TB</th><th>Max</th><th>Outlier IQR</th></tr></thead>
+                <tbody>
+                  <tr><td><code>unit_price_usd</code></td><td class="num">68,12</td><td class="num">697,03</td><td class="num">1.315 (5,26%)</td></tr>
+                  <tr><td><code>subtotal_usd</code></td><td class="num">116,19</td><td class="num">2.636,45</td><td class="num">1.928 (7,71%)</td></tr>
+                  <tr><td><code>total_amount_usd</code></td><td class="num">125,46</td><td class="num">—</td><td class="num">Z-score (std=145,63)</td></tr>
+                  <tr><td><code>delivery_days</code></td><td class="num">4,18</td><td class="num">—</td><td class="num">std=2,55 ngày</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <h4 style="margin-top:1rem">Thư viện biểu đồ thực nghiệm Bài KT1 (nhấn ảnh để phóng to):</h4>
+        <div class="row" id="kt1Tabs"></div>
+        <div class="chart-stage">
+          <img id="kt1Img" src="assets/charts/kt1/01_categorical_distribution.png" alt="Biểu đồ KT1">
+          <div class="chart-caption" id="kt1Cap"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: KT2 -->
+  <section class="part" id="kt2-co-giam-sat">
+    <header>
+      <span class="sec">03 · Bài kiểm tra số 2</span>
+      <h2>Học có giám sát: Hồi quy, Phân loại nhị phân, KNN &amp; SVM</h2>
+    </header>
+
+    <div class="lab">
+      <header>
+        <h3>Tổng hợp kết quả 4 mô hình (Pipeline chống rò rỉ dữ liệu &amp; 5-Fold CV)</h3>
+        <span class="pts">Train 20.000 · Test 5.000</span>
+      </header>
+      <div class="in">
+        <p>Để tránh lỗi "tự học lại phép nhân hóa đơn", Pipeline KT2 loại bỏ triệt để các cột thành phần kế toán khi phân loại <code>HighOrderValue (&gt; $78,78 USD)</code> và loại <code>category</code> khi phân loại <code>ProductSegment</code> (<code>3</code> phân khúc ngành hàng).</p>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr><th>Thuật toán</th><th>Bài toán &amp; Đầu vào</th><th>Kết quả trên tập Test (5.000 mẫu)</th><th>Thời gian</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Linear Regression</strong></td>
+                <td>Dự báo <code>total_amount_usd</code> từ <code>unit_price_usd</code> (r = 0,7188)</td>
+                <td class="num">R² = 0,5522 · MAE = $60,37 · RMSE = $99,82</td>
+                <td class="num">0,047s</td>
+              </tr>
+              <tr>
+                <td><strong>LazyPredict (Đối chứng)</strong></td>
+                <td>Quét nhanh toàn bộ bộ hồi quy &amp; phân loại chuẩn</td>
+                <td class="num">PoissonRegressor (R²=0,6004) · NearestCentroid (Acc=74,38%)</td>
+                <td class="num">7,44s / 3,11s</td>
+              </tr>
+              <tr class="hi-row">
+                <td><strong>Logistic Regression</strong></td>
+                <td>Phân loại <code>HighOrderValue &gt; $78,78</code> (43 biến phi hóa đơn)</td>
+                <td class="num">Acc = 71,78% · Precision = 69,78% · Recall = 76,84% · AUC = 0,8002</td>
+                <td class="num">0,051s</td>
+              </tr>
+              <tr>
+                <td><strong>KNN (5-Fold CV chọn k=121)</strong></td>
+                <td>Phân loại <code>3</code> phân khúc ngành (36 đặc trưng)</td>
+                <td class="num">Accuracy = 64,32% · Macro F1 = 59,31%</td>
+                <td class="num">0,312s</td>
+              </tr>
+              <tr class="hi-row">
+                <td><strong>SVM (Kernel RBF)</strong></td>
+                <td>Phân loại <code>3</code> phân khúc ngành (36 đặc trưng)</td>
+                <td class="num">Accuracy = 67,76% · Macro F1 = 64,74% (Vượt KNN +3,44%)</td>
+                <td class="num">55,243s</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 style="margin-top:1.1rem">Mô phỏng Dự đoán trực tiếp bằng Pipeline KT2 (Đơn vị USD thực tế):</h4>
+        <div class="two" style="margin-top:.4rem">
+          <div>
+            <label class="f" for="simPrice">Đơn giá sản phẩm (unit_price_usd) <output id="simPriceOut" class="num">$75,00</output></label>
+            <input type="range" id="simPrice" min="5" max="300" step="1" value="75">
+
+            <label class="f" for="simCat">Ngành hàng (Ảnh hưởng Odds Ratio Logistic KT2)</label>
+            <select id="simCat">
+              <option value="Clothing">Thời trang / Trung tính (OR ≈ 1,00×)</option>
+              <option value="Electronics">Điện tử — Electronics (OR = 6,86× · β = +1,925)</option>
+              <option value="Travel">Du lịch — Travel &amp; Luggage (OR = 2,28× · β = +0,823)</option>
+              <option value="Beauty">Làm đẹp — Beauty &amp; Care (OR = 0,24× · β = −1,444)</option>
+              <option value="Books">Sách — Books (OR = 0,12× · β = −2,088)</option>
+              <option value="Food">Thực phẩm — Food &amp; Grocery (OR = 0,09× · β = −2,408)</option>
+            </select>
+
+            <label class="f" for="simRating">Điểm đánh giá khách hàng (1,5 – 5,0 sao) <output id="simRatingOut" class="num">4,1★</output></label>
+            <input type="range" id="simRating" min="1.5" max="5.0" step="0.1" value="4.1">
+          </div>
+
+          <div class="say" id="simResultBox" style="margin-top:0">
+            <p><strong>Linear Regression:</strong> Tổng đơn dự kiến <b class="num" id="simLrUsd">$137,73</b></p>
+            <p style="margin-top:.45rem"><strong>Logistic Regression:</strong> Xác suất đơn giá trị cao (&gt; $78,78): <b class="num" id="simProbText">54,1%</b></p>
+            <div class="prob-bar-wrap"><div class="prob-bar-fill" id="simProbBar" style="width:54%"></div></div>
+            <p style="font-size:.86rem;color:var(--ink-2)" id="simSegmentHint">Phân khúc SVM/KNN tham chiếu: Trung cấp / Cao cấp.</p>
+          </div>
+        </div>
+
+        <h4 style="margin-top:1rem">Thư viện biểu đồ thực nghiệm Bài KT2 (nhấn ảnh để phóng to):</h4>
+        <div class="row" id="kt2Tabs"></div>
+        <div class="chart-stage">
+          <img id="kt2Img" src="assets/charts/kt2/01_correlation.png" alt="Biểu đồ KT2">
+          <div class="chart-caption" id="kt2Cap"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: KT3 -->
+  <section class="part" id="kt3-khong-giam-sat">
+    <header>
+      <span class="sec">04 · Bài kiểm tra số 3</span>
+      <h2>Học không giám sát: Phân khúc Khách hàng K-Means &amp; DBSCAN</h2>
+    </header>
+
+    <div class="lab">
+      <header>
+        <h3>Kết quả K-Means (k=3) vs DBSCAN (ε=3,0, ms=5) trên <code>customers.csv</code></h3>
+        <span class="pts">8.000 KH × 20 → 19 cột</span>
+      </header>
+      <div class="in">
+        <div class="pair">
+          <div class="scroll">
+            <h4 style="margin:0 0 .4rem">1. Đối chứng không gian mã hóa (k=3)</h4>
+            <table>
+              <thead><tr><th>Phương án</th><th>Chiều</th><th>Silhouette</th><th>DBI</th></tr></thead>
+              <tbody>
+                <tr><td>One-Hot đầy đủ</td><td class="num">66</td><td class="num">0,0290</td><td class="num">4,9676</td></tr>
+                <tr class="hi-row"><td>Ordinal + Label (Chọn)</td><td class="num">19</td><td class="num">0,1512</td><td class="num">2,3175</td></tr>
+                <tr><td>Thuần số (bỏ 6 danh nghĩa)</td><td class="num">13</td><td class="num">0,2241</td><td class="num">1,8167</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="scroll">
+            <h4 style="margin:0 0 .4rem">2. So sánh K-Means vs DBSCAN</h4>
+            <table>
+              <thead><tr><th>Cấu hình</th><th>Noise</th><th>Sil (↑)</th><th>DBI (↓)</th></tr></thead>
+              <tbody>
+                <tr class="hi-row"><td>K-Means (k=3, Chính)</td><td class="num">0,0%</td><td class="num">0,1512</td><td class="num">2,3175</td></tr>
+                <tr><td>K-Means (k=2, Tham chiếu)</td><td class="num">0,0%</td><td class="num">0,1604</td><td class="num">2,4850</td></tr>
+                <tr><td>DBSCAN (Gồm -1)</td><td class="num">17,2%</td><td class="num">0,0890</td><td class="num">2,4655</td></tr>
+                <tr><td>DBSCAN (Cụm lõi, bỏ -1)</td><td class="num">17,2%</td><td class="num">0,1390</td><td class="num">1,7300</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h4 style="margin:1.1rem 0 .4rem">3. Hồ sơ 3 cụm K-Means &amp; Tỷ lệ bắt ngoại lệ của DBSCAN Noise (-1):</h4>
+        <div class="tri">
+          <div class="kpi-box" style="border-top:4px solid var(--c0)">
+            <div class="k-lbl">Cụm 0 · Phổ thông hoạt động</div>
+            <div class="k-val num" style="color:var(--c0)">5.716 KH (71,4%)</div>
+            <div class="k-sub">TB <code>10,98</code> đơn · <code>$913,01</code> · <code>0,0%</code> churn · Chiến lược Upsell/Combo.</div>
+          </div>
+          <div class="kpi-box" style="border-top:4px solid var(--c1)">
+            <div class="k-lbl">Cụm 1 · VIP Chi tiêu cao</div>
+            <div class="k-val num" style="color:var(--c1)">1.615 KH (20,2%)</div>
+            <div class="k-sub">TB <code>39,04</code> đơn · <code>$4.132,65</code> · <code>Gold+Plat 26,0%</code> · Chỉ <code>3,0%</code> churn.</div>
+          </div>
+          <div class="kpi-box" style="border-top:4px solid var(--no)">
+            <div class="k-lbl">Cụm 2 · Rời bỏ / Ngủ đông</div>
+            <div class="k-val num" style="color:var(--no)">669 KH (8,4%)</div>
+            <div class="k-sub"><code>100% churn</code> · <code>94,99</code> ngày chưa mua lại (gấp <code>1,7×</code>) · Win-back gấp.</div>
+          </div>
+        </div>
+
+        <div class="say ok">
+          <p><strong>Giải mã bản chất DBSCAN Noise (-1 · 1.377 KH = 17,2%):</strong> Nhóm Noise không phải nhiễu ngẫu nhiên mà bắt giữ trúng <strong>81,5%</strong> ngoại lệ IQR về số đơn hàng (<code>255/313</code>) và <strong>71,7%</strong> ngoại lệ tổng chi tiêu (<code>444/619</code>), với mức chi tiêu trung bình <strong>$3.789,58</strong> và tỷ lệ hạng thẻ cao <strong>Gold+Platinum = 34,7%</strong>.</p>
+        </div>
+
+        <h4 style="margin-top:1rem">Thư viện 8 biểu đồ thực nghiệm Bài KT3 (nhấn ảnh để phóng to):</h4>
+        <div class="row" id="kt3Tabs"></div>
+        <div class="chart-stage">
+          <img id="kt3Img" src="assets/charts/kt3/fig1_numeric_dist.png" alt="Biểu đồ KT3">
+          <div class="chart-caption" id="kt3Cap"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: PHÒNG THÍ NGHIỆM TƯƠNG TÁC -->
+  <section class="part" id="phong-thi-nghiem">
+    <header>
+      <span class="sec">05 · Phòng thí nghiệm tương tác</span>
+      <h2>Tự tay chạy từng bước K-Means &amp; Điều chỉnh DBSCAN trực tiếp</h2>
+    </header>
+    <p>Lấy cảm hứng từ trang học tương tác của TS. Hoàng Hữu Trung: bạn có thể <strong>click trực tiếp lên mặt phẳng dữ liệu</strong> để tự đặt tâm cụm K-Means, xem tâm cụm dịch chuyển qua từng bước lặp, hoặc thay đổi tham số <code>ε</code> và <code>min_samples</code> của DBSCAN để thấy các khách hàng "cá voi" ngoại lai bị gắn nhãn Noise <code>-1</code>.</p>
+
+    <div class="row" style="margin-top:.8rem">
+      <button type="button" class="btn active-tab" id="tabBtnKm" aria-pressed="true">Thí nghiệm A: K-Means từng bước</button>
+      <button type="button" class="btn" id="tabBtnDb" aria-pressed="false">Thí nghiệm B: DBSCAN theo mật độ &amp; Noise (-1)</button>
+    </div>
+
+    <!-- LAB K-MEANS -->
+    <div class="lab" id="panelKm">
+      <header>
+        <h3>Phòng thí nghiệm K-Means (Tổng chi tiêu USD ↔ Tần suất đơn hàng)</h3>
+        <span class="pts" id="kmStatusBadge">Chưa hội tụ · Click lên biểu đồ để đặt tâm cụm</span>
+      </header>
+      <div class="in">
+        <div class="two">
+          <div>
+            <canvas id="kmCanvas" class="plot tap" width="600" height="390" aria-label="Bản đồ phân tán tương tác của K-Means"></canvas>
+            <div class="key">
+              <span><i class="dot-sw" style="background:#2563c9"></i>Cụm 0</span>
+              <span><i class="dot-sw" style="background:#d9701a"></i>Cụm 1</span>
+              <span><i class="dot-sw" style="background:#178a66"></i>Cụm 2</span>
+              <span><i class="dot-sw" style="background:#b23a8e"></i>Cụm 3</span>
+              <span><i class="dot-sw" style="background:#7a6200"></i>Cụm 4</span>
+              <span>★ Dấu X vàng: Tâm cụm (Centroids)</span>
+            </div>
+          </div>
+
+          <div>
+            <label class="f" for="kmKRange">Số cụm k <output id="kmKOut" class="num">3</output></label>
+            <input type="range" id="kmKRange" min="2" max="5" step="1" value="3">
+
+            <div class="row">
+              <button type="button" class="btn main" id="kmStepBtn">1 bước (Gán &amp; Cập nhật)</button>
+              <button type="button" class="btn" id="kmAutoBtn">Chạy tới hội tụ</button>
+            </div>
+            <div class="row">
+              <button type="button" class="btn sm" id="kmRandBtn">Đặt tâm ngẫu nhiên</button>
+              <button type="button" class="btn sm" id="kmClearBtn">Xóa để tự click đặt tâm</button>
+            </div>
+
+            <div class="stats">
+              <span>Vòng lặp: <b id="kmIter" class="num">0</b></span>
+              <span>SSE: <b id="kmSse" class="num">—</b></span>
+              <span>Silhouette (2D): <b id="kmSil" class="num">—</b></span>
+            </div>
+
+            <div class="say" id="kmSay">
+              <p><strong>Gợi ý:</strong> Hãy nhấn <em>“Xóa để tự click đặt tâm”</em> rồi bấm <code>3</code> điểm bất kỳ trên vùng dữ liệu (hoặc dùng tâm ngẫu nhiên), sau đó bấm <strong>1 bước</strong> để xem tâm cụm di chuyển.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LAB DBSCAN -->
+    <div class="lab" id="panelDb" hidden>
+      <header>
+        <h3>Phòng thí nghiệm DBSCAN: Cô lập khách hàng ngoại lai ("Cá voi") thành Noise (-1)</h3>
+        <span class="pts" id="dbBadge">Cụm mật độ &amp; Noise (-1)</span>
+      </header>
+      <div class="in">
+        <div class="two">
+          <div>
+            <canvas id="dbCanvas" class="plot" width="600" height="390" aria-label="Bản đồ phân tán tương tác của DBSCAN"></canvas>
+            <div class="key">
+              <span>● Điểm màu: Cụm lõi mật độ (Core / Border)</span>
+              <span>✕ Dấu X xám: Noise / Outlier (-1)</span>
+              <span>Vòng tròn nét đứt: Bán kính ε quanh điểm lõi</span>
+            </div>
+          </div>
+
+          <div>
+            <label class="f" for="dbEps">Bán kính lân cận epsilon (ε) <output id="dbEpsOut" class="num">28 px</output></label>
+            <input type="range" id="dbEps" min="12" max="62" step="2" value="28">
+
+            <label class="f" for="dbMs">Ngưỡng láng giềng tối thiểu (min_samples) <output id="dbMsOut" class="num">5</output></label>
+            <input type="range" id="dbMs" min="2" max="9" step="1" value="5">
+
+            <div class="row">
+              <button type="button" class="btn main sm" id="dbPresetOpt">Mức cân bằng (ε=28, ms=5)</button>
+              <button type="button" class="btn sm" id="dbPresetStrict">Chặt (ε=18, ms=6)</button>
+              <button type="button" class="btn sm" id="dbPresetMerge">Gộp (ε=56, ms=4)</button>
+            </div>
+
+            <div class="stats">
+              <span>Số cụm lõi: <b id="dbClusters" class="num">—</b></span>
+              <span>Điểm lõi / biên: <b id="dbCoreCount" class="num">—</b></span>
+              <span>Noise (-1): <b id="dbNoiseCount" class="num">—</b></span>
+            </div>
+
+            <div class="say" id="dbSay">
+              <p>Kéo thanh trượt để quan sát hiện tượng chuyển pha: khi <code>ε</code> quá nhỏ nhiều điểm thành Noise <code>-1</code>; khi <code>ε</code> quá lớn mọi cụm sáp nhập thành <code>1</code> cụm duy nhất giống trong Bảng 7 của Bài KT3.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: QUIZ -->
+  <section class="part" id="luyen-tap">
+    <header>
+      <span class="sec">06 · Ôn tập &amp; Trắc nghiệm nhanh</span>
+      <h2>Kiểm tra kiến thức từ chính kết quả 3 đồ án KT1–KT3</h2>
+    </header>
+
+    <div class="lab">
+      <header>
+        <h3>8 câu hỏi trọng tâm chuẩn bị vấn đáp cuối kỳ</h3>
+        <span class="pts" id="quizScoreBadge">Điểm: 0 / 8</span>
+      </header>
+      <div class="in">
+        <div class="track" id="quizTrack"></div>
+        <div class="card-q" id="quizQ"></div>
+        <div class="opts" id="quizOpts"></div>
+        <div class="say" id="quizFeedback" style="margin-top:.9rem">
+          <p>Chọn một phương án để kiểm tra đáp án và xem giải thích chi tiết.</p>
+        </div>
+        <div class="row" style="margin-top:.8rem">
+          <button type="button" class="btn main" id="quizNextBtn" disabled>Câu tiếp theo</button>
+          <button type="button" class="btn" id="quizResetBtn">Làm lại từ đầu</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: KHO TÀI LIỆU -->
+  <section class="part" id="tai-lieu">
+    <header>
+      <span class="sec">07 · Kho lưu trữ &amp; Tải xuống</span>
+      <h2>Toàn bộ Báo cáo PDF, Google Colab Notebook &amp; Dữ liệu thực nghiệm</h2>
+    </header>
+
+    <div class="chap">
+      <div class="no">KT1</div>
+      <div>
+        <h3>Bài KT1: Tiền xử lý dữ liệu (<code>orders.csv</code> · 25.000 × 28 → 49 cột)</h3>
+        <p>Gồm quy trình kiểm tra Missing Values (<code>has_rating</code>), giữ nguyên ngoại lệ thực tế, chuẩn hóa <code>StandardScaler</code>, One-Hot Encoding và giảm chiều PCA (9 thành phần đạt 90,21%).</p>
+      </div>
+      <div class="st">
+        <a class="btn main sm" href="tai-lieu/KT1_BaoCao_TienXuLyDuLieu.pdf" target="_blank" rel="noopener">Xem Báo cáo PDF</a>
+        <a class="btn sm" href="tai-lieu/KT1_Colab_TienXuLyDuLieu.ipynb" download>Tải Colab .ipynb</a>
+      </div>
+    </div>
+
+    <div class="chap">
+      <div class="no">KT2</div>
+      <div>
+        <h3>Bài KT2: Học có giám sát (Linear Reg, Logistic, KNN &amp; SVM)</h3>
+        <p>Pipeline <code>ColumnTransformer</code> chống rò rỉ dữ liệu &amp; Double Scaling, chọn k=121 bằng 5-Fold CV, đối chứng LazyPredict và quy đổi ngược đơn vị USD thật.</p>
+      </div>
+      <div class="st">
+        <a class="btn main sm" href="tai-lieu/KT2_BaoCao_HocCoGiamSat.pdf" target="_blank" rel="noopener">Xem Báo cáo PDF</a>
+        <a class="btn sm" href="tai-lieu/KT2_Colab_HocCoGiamSat.ipynb" download>Tải Colab .ipynb</a>
+      </div>
+    </div>
+
+    <div class="chap">
+      <div class="no">KT3</div>
+      <div>
+        <h3>Bài KT3: Học không giám sát (K-Means &amp; DBSCAN trên <code>customers.csv</code>)</h3>
+        <p>Báo cáo 30 trang đối chứng không gian mã hóa (66D vs 19D vs 13D), K-Means k=3, DBSCAN (ε=3,0, ms=5), độ nhạy 20 cấu hình, lý giải Noise (-1) và bảng tính Excel 9 sheets.</p>
+      </div>
+      <div class="st">
+        <a class="btn main sm" href="tai-lieu/KT3_BaoCao_HocKhongGiamSat.pdf" target="_blank" rel="noopener">Xem Báo cáo PDF</a>
+        <a class="btn sm" href="tai-lieu/KT3_Colab_HocKhongGiamSat.ipynb" download>Tải Colab .ipynb</a>
+        <a class="btn sm" href="tai-lieu/KT3_DuLieuKetQua.xlsx" download>Excel (9 sheets)</a>
+        <a class="btn sm" href="tai-lieu/customers_preprocessed_kt3.csv" download>CSV Đã XL</a>
+      </div>
+    </div>
+
+    <div class="chap">
+      <div class="no">MD</div>
+      <div>
+        <h3>Prompt xây dựng Website &amp; Mã nguồn GitHub</h3>
+        <p>Tài liệu <code>WEB_PROMPT.md</code> mô tả đầy đủ kiến trúc giao diện, bảng màu Academic Lab, thông số thực nghiệm và cấu trúc mã nguồn đưa lên GitHub Pages.</p>
+      </div>
+      <div class="st">
+        <a class="btn main sm" href="WEB_PROMPT.md" target="_blank" rel="noopener">Xem WEB_PROMPT.md</a>
+        <a class="btn sm" href="https://github.com/Minh05JQKA/khaiphadulieu" target="_blank" rel="noopener">Kho GitHub</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="end">
+  <div class="wrap">
+    <div>Dự án học phần <strong>Khai phá dữ liệu (HTTT4333)</strong> · Lương Quang Hoàng Minh (MSV: 23K4080038) · Trường ĐH Kinh tế, ĐH Huế.</div>
+    <div>Giảng viên hướng dẫn: <strong>TS. Hoàng Hữu Trung</strong> · Lấy cảm hứng từ <a href="https://kivegun.github.io/khai-pha-du-lieu/" target="_blank" rel="noopener">kivegun.github.io/khai-pha-du-lieu</a></div>
+  </div>
+</footer>
+
+<dialog class="zoom-dlg" id="zoomDlg">
+  <img id="zoomImg" src="" alt="Biểu đồ phóng to">
+  <div class="row" style="justify-content:space-between;margin-top:.7rem">
+    <span id="zoomCap" style="font-size:.9rem;color:var(--ink-2)"></span>
+    <button type="button" class="btn sm" id="zoomCloseBtn">Đóng</button>
+  </div>
+</dialog>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
